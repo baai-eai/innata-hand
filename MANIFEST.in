@@ -1,0 +1,4 @@
+include THIRD_PARTY.md
+include README.zh-CN.md
+include demo_data/README.md
+exclude demo_data/*.mp4 demo_data/*-camera.json demo_data/overlay-demo.jpg

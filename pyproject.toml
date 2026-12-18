@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "innata-0-hand"
+version = "0.1.0.dev0"
+description = "Camera-space hand reconstruction from egocentric video"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0 AND MIT"
+license-files = ["LICENSE", "THIRD_PARTY.md"]
+dependencies = [
+    "torch>=2.6,<3",
+    "diffusers==0.39.0",
+    "transformers>=4.48,<6",
+    "accelerate>=1.0",
+    "safetensors>=0.5",
+    "einops>=0.8",
+    "numpy>=1.26,<3",
+    "Pillow>=10",
+    "av>=18,<19",
+    "threadpoolctl>=3",
+    "smplx==0.1.28",
+]
+
+[project.optional-dependencies]
+demo = ["gradio>=6.26,<6.28"]
+
+[dependency-groups]
+dev = ["ruff>=0.15,<0.16", "ty>=0.0.1,<0.1"]
+
+[project.scripts]
+innata-hand = "innata_hand.cli:main"
+innata-hand-demo = "innata_hand.demo:main"
+innata-hand-prepare-mano = "innata_hand.prepare_mano:main"
+
+[tool.setuptools.packages.find]
+include = ["innata_hand*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501", "E741"]
+
+[tool.ty.environment]
+python-version = "3.11"
+
+[tool.ty.src]
+exclude = ["outputs/", "build/", ".venv/"]
